@@ -1,34 +1,12 @@
-> ## Environnement de travail — mis à jour le 2026-09-13
->
-> **Ce projet ne vit plus dans Google Drive.** Repères actuels :
->
-> | | |
-> |---|---|
-> | Code | `~/dev/<projet>` sur le Mac · `~/code/<projet>` sur le devbox et omarchy |
-> | Origine git | Forgejo `http://forgejo:3000/anthony/<dépôt>` — nom Tailscale, joignable de partout |
-> | Secrets | coffre chiffré SOPS + age (`~/infra-secrets`), jamais dans le dépôt |
-> | Rituel | `dev -p` en arrivant · `dev --sync` en partant |
->
-> Tout chemin `~/Library/CloudStorage/GoogleDrive-…/08-Dev-Projets-Serveurs/X` cité plus bas
-> est **obsolète** — le lire comme `~/dev/X`.
->
-> ```bash
-> env-restore <projet>             # afficher un .env du coffre (rien sur disque)
-> env-restore <projet> --ecrire    # le poser en 600
-> sops exec-env ~/infra-secrets/env/<x>.enc 'commande'
-> ```
->
-> Ne jamais recopier une valeur de secret dans une réponse, un log ou un fichier suivi par git.
-
 # linux-control-apk
 
-| | |
-|---|---|
-| Dépôt | `http://forgejo:3000/anthony/linux-control-apk` |
-| Pile détectée | documentation / fichiers |
-| Commits | 1 |
+Dépôt de distribution de l'application Android Linux Control : un README et des tags de version,
+ni code ni APK. Les APK sont des fichiers joints aux releases GitHub (`elkir0/linux-control-apk`, public).
 
-## Notes
-
-_Ce fichier a été créé automatiquement le 2026-09-13 lors de la sortie de Google Drive._
-_À compléter avec ce qu'un agent doit savoir : conventions, pièges, commandes de build._
+- Le code (Kotlin/Compose), les scripts Termux, les tests et le changelog sont dans le dépôt privé
+  `samsungfold`, dossier `../samsungfold/linux-control/src`. Toute modification de l'application se fait là-bas.
+- Avant de publier un APK, comparer son SHA-256 à `../samsungfold/linux-control/src/release/SHA256SUMS.txt`.
+- Ne jamais mettre ici ni dans une release la clé de signature (`debug.keystore`, gardée dans `samsungfold`) :
+  avec elle, n'importe qui peut signer une mise à jour acceptée par l'application installée.
+- Les tags `v1.0.0` à `v1.0.2` pointent tous sur le commit initial : ils servent d'ancre aux releases, pas
+  d'historique du code.
